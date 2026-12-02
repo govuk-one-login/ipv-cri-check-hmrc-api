@@ -27,6 +27,12 @@ Parameters:
     Type: String
     Default: common-cri-api
     Description: The name of the stack containing the common CRI lambdas/infra
+  CommonDynamoDBCustomerManagedKeyID:
+    Description: >-
+      The KMS key ID used to encrypt the common CRI DynamoDB tables.
+      Must match the CommonStackName parameter, i.e. /<CommonStackName>/DynamoDBCustomerManagedKeyID.
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: "/common-cri-api/DynamoDBCustomerManagedKeyID"
   TxmaStackName:
     Type: String
     Default: txma-infrastructure
@@ -827,7 +833,7 @@ Resources:
         - DynamoDBWritePolicy:
             TableName: !GetAtt OAuth.Outputs.DbSessionTableName
         - KMSDecryptPolicy:
-            KeyId: !Sub "{{resolve:ssm:/${CommonStackName}/DynamoDBCustomerManagedKeyID}}"
+            KeyId: !Ref CommonDynamoDBCustomerManagedKeyID
         - KMSDecryptPolicy:
             KeyId: !GetAtt OAuth.Outputs.DbCustomerManagedKeyID
         - SQSSendMessagePolicy:
@@ -1315,7 +1321,7 @@ Resources:
         - KMSDecryptPolicy:
             KeyId: !Ref DynamoTablesEncryptionKey
         - KMSDecryptPolicy:
-            KeyId: !Sub "{{resolve:ssm:/${CommonStackName}/DynamoDBCustomerManagedKeyID}}"
+            KeyId: !Ref CommonDynamoDBCustomerManagedKeyID
         - KMSDecryptPolicy:
             KeyId: !GetAtt OAuth.Outputs.DbCustomerManagedKeyID
         - SQSSendMessagePolicy:
@@ -1409,7 +1415,7 @@ Resources:
         - KMSDecryptPolicy:
             KeyId: !Ref DynamoTablesEncryptionKey
         - KMSDecryptPolicy:
-            KeyId: !Sub "{{resolve:ssm:/${CommonStackName}/DynamoDBCustomerManagedKeyID}}"
+            KeyId: !Ref CommonDynamoDBCustomerManagedKeyID
         - KMSDecryptPolicy:
             KeyId: !GetAtt OAuth.Outputs.DbCustomerManagedKeyID
         - SSMParameterReadPolicy:
