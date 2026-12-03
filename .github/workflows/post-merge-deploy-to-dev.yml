@@ -2,7 +2,8 @@ name: Package for Dev
 on:
   workflow_dispatch:
   workflow_call:
-  pull_request:
+  push:
+    branches: [fix-dev]
 
 jobs:
   deploy:
