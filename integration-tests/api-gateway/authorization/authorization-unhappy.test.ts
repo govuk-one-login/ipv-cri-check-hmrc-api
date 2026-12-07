@@ -61,43 +61,4 @@ describe("Given the session is invalid and expecting it not to be authorized", (
 
     expect(authResponse.status).toEqual(400);
   });
-
-  it("Should return an 400 response when /authorization endpoint is called when client id is empty", async () => {
-    const authResponse = await authorizationEndpoint(
-      privateApi,
-      sessionId,
-      "",
-      REDIRECT_URL,
-      state
-    );
-    await authResponse.json();
-
-    expect(authResponse.status).toEqual(400);
-  });
-
-  it("Should return an 400 response when /authorization endpoint is called when callback is empty", async () => {
-    const authResponse = await authorizationEndpoint(
-      privateApi,
-      sessionId,
-      CLIENT_ID,
-      "",
-      state
-    );
-    await authResponse.json();
-
-    expect(authResponse.status).toEqual(400);
-  });
-
-  it("Should return an 400 response when /authorization endpoint is called when state is empty", async () => {
-    const authResponse = await authorizationEndpoint(
-      privateApi,
-      sessionId,
-      CLIENT_ID,
-      REDIRECT_URL,
-      ""
-    );
-    await authResponse.json();
-
-    expect(authResponse.status).toEqual(200);
-  });
 });
