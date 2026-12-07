@@ -30,7 +30,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           cache: npm
-          node-version: 22
+          node-version-file: .nvmrc
 
       - name: Resolve base branch
         id: base
@@ -92,7 +92,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           cache: npm
-          node-version: 22
+          node-version-file: .nvmrc
 
       # Outside the workspace, so the audit JSON can never end up in the commit.
       - name: Fetch audit report

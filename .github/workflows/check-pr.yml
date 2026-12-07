@@ -16,6 +16,7 @@ jobs:
         with:
           install-dependencies: true
           all-files: true
+          node-version-file: .nvmrc
 
   unit-tests:
     name: Run tests

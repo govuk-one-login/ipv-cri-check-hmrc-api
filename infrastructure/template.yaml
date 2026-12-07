@@ -199,7 +199,7 @@ Globals:
   Function:
     Timeout: 30
     CodeUri: ..
-    Runtime: nodejs22.x
+    Runtime: nodejs26.x
     Architectures: [arm64]
     MemorySize: 2048
     PermissionsBoundary: !If [UsePermissionsBoundary, !Ref PermissionsBoundary, !Ref AWS::NoValue]
@@ -212,7 +212,7 @@ Globals:
         - Fn::ImportValue: !Sub ${VpcStackName}-ProtectedSubnetIdC
     Layers:
       # SEE https://github.com/govuk-one-login/observability-infrastructure/tree/main/lambdalayer
-      - arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_331_39_20260206-150338_with_collector_nodejs_arm:1
+      - arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_349_136_20261202-191728_with_collector_nodejs_arm:2
     Environment:
       Variables:
         NODE_OPTIONS: --enable-source-maps
