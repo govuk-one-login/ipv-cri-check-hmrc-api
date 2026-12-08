@@ -67,10 +67,6 @@ Conditions:
   IsDevLikeEnvironment: !Or [!Condition IsLocalDevEnvironment, !Condition IsDevEnvironment]
   IsNotDevLikeEnvironment: !Not
     - !Condition IsDevLikeEnvironment
-  IsBuildEnvironment: !Equals [!Ref Environment, build]
-  IsDevBuildEnvironment: !Or [!Condition IsDevLikeEnvironment, !Condition IsBuildEnvironment]
-  IsNotDevBuildEnvironment: !Not
-    - !Condition IsDevBuildEnvironment
   IsIntOrProdEnvironment: !Or [!Condition IsIntEnvironment, !Condition IsProdEnvironment]
   IsNotIntOrProdEnvironment: !Not
     - !Condition IsIntOrProdEnvironment
@@ -132,18 +128,6 @@ Mappings:
       staging: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       integration: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       production: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
-
-  PlatformConfiguration:
-    dev:
-      CSLSEGRESS: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-    build:
-      CSLSEGRESS: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-    staging:
-      CSLSEGRESS: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-    integration:
-      CSLSEGRESS: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-    production:
-      CSLSEGRESS: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
 
   EnvironmentConfiguration:
     localdev:
@@ -262,10 +246,6 @@ Resources:
           - UseOAuthCommonTables
           - !Ref AWS::NoValue
           - true
-        CSLSDestinationArn: !If
-          - IsNotDevBuildEnvironment
-          - !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-          - !Ref AWS::NoValue
         CriIdentifier: di-ipv-cri-check-hmrc-api
         CriAudience: !FindInMap [EnvironmentConfiguration, !Ref Environment, BaseURL]
         CriVcIssuer: !FindInMap [EnvironmentConfiguration, !Ref Environment, BaseURL]
@@ -857,14 +837,6 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}/AbandonFunction
       RetentionInDays: 365
 
-  AbandonFunctionLogsSubscriptionFilterCSLS:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsNotDevBuildEnvironment
-    Properties:
-      DestinationArn: !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-      FilterPattern: ""
-      LogGroupName: !Ref AbandonFunctionLogGroup
-
   PublicNinoCheckApi:
     Type: AWS::Serverless::Api
     Properties:
@@ -942,14 +914,6 @@ Resources:
     Properties:
       LogGroupName: !Sub "/aws/vendedlogs/apigateway/${AWS::StackName}-${PublicNinoCheckApi}-public-AccessLogs"
       RetentionInDays: 365
-
-  PublicNinoCheckApiLogsSubscriptionFilterCSLS:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsNotDevBuildEnvironment
-    Properties:
-      DestinationArn: !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-      FilterPattern: ""
-      LogGroupName: !Ref PublicNinoCheckApiAccessLogGroup
 
   PublicNinoCheckApiFatalErrorMetricFilter:
     Type: AWS::Logs::MetricFilter
@@ -1089,14 +1053,6 @@ Resources:
     Properties:
       LogGroupName: !Sub "/aws/vendedlogs/apigateway/${AWS::StackName}-${PrivateNinoCheckApi}-private-AccessLogs"
       RetentionInDays: 365
-
-  PrivateNinoCheckApiLogsSubscriptionFilterCSLS:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsNotDevBuildEnvironment
-    Properties:
-      DestinationArn: !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-      FilterPattern: ""
-      LogGroupName: !Ref PrivateNinoCheckApiAccessLogGroup
 
   PrivateNinoCheckApiFatalErrorMetricFilter:
     Type: AWS::Logs::MetricFilter
@@ -1436,14 +1392,6 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}/NinoCheckFunction
       RetentionInDays: 365
 
-  NinoCheckFunctionLogsSubscriptionFilterCSLS:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsNotDevBuildEnvironment
-    Properties:
-      DestinationArn: !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-      FilterPattern: ""
-      LogGroupName: !Ref NinoCheckFunctionLogGroup
-
   NinoCheckFunctionPermission:
     Type: AWS::Lambda::Permission
     Properties:
@@ -1549,14 +1497,6 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}/IssueCredentialFunction
       RetentionInDays: 365
-
-  IssueCredentialFunctionLogsSubscriptionFilterCSLS:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsNotDevBuildEnvironment
-    Properties:
-      DestinationArn: !FindInMap [PlatformConfiguration, !Ref Environment, CSLSEGRESS]
-      FilterPattern: ""
-      LogGroupName: !Ref IssueCredentialFunctionLogGroup
 
   IssueCredentialFunctionPermission:
     Type: AWS::Lambda::Permission
