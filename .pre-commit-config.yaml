@@ -22,8 +22,9 @@ repos:
       - id: prettier
         files: ".*\\.(js|ts)"
         pass_filenames: false
+        language_version: system
   - repo: https://github.com/aws-cloudformation/cfn-lint
-    rev: v1.27.0
+    rev: v1.61.0
     hooks:
       - id: cfn-lint
         files: .template\.ya?ml$

@@ -27,7 +27,7 @@ jobs:
       - name: Install SAM CLI
         uses: aws-actions/setup-sam@89ddb14d60e682855e3fea4be85b3c56485de310 # v3
         with:
-          version: 1.159.1
+          version: 1.174.1
           use-installer: true
 
       - name: SAM Validate

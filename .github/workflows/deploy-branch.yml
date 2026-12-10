@@ -27,7 +27,7 @@ jobs:
       - name: Install latest SAM
         uses: aws-actions/setup-sam@89ddb14d60e682855e3fea4be85b3c56485de310 # v3
         with:
-          version: 1.159.1
+          version: 1.174.1
 
       - name: Build SAM application
         uses: govuk-one-login/github-actions/sam/build-application@b5f4f92a0692bf297b08c43745e545e45631f0ee
@@ -59,7 +59,7 @@ jobs:
       - name: Install SAM CLI
         uses: aws-actions/setup-sam@89ddb14d60e682855e3fea4be85b3c56485de310 # v3
         with:
-          version: 1.159.1
+          version: 1.174.1
       - name: Deploy stack
         uses: govuk-one-login/github-actions/sam/deploy-stack@b5f4f92a0692bf297b08c43745e545e45631f0ee
         id: deploy
